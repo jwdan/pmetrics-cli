@@ -54,6 +54,17 @@ func TestRunRejectsZeroTop(t *testing.T) {
 	}
 }
 
+func TestRunRejectsNegativeTop(t *testing.T) {
+	var out, errOut bytes.Buffer
+	code := run([]string{"prompts", "--top", "-1"}, &out, &errOut)
+	if code != 2 {
+		t.Fatalf("exit = %d, want 2", code)
+	}
+	if !strings.Contains(errOut.String(), "positive integer") {
+		t.Fatalf("stderr = %s", errOut.String())
+	}
+}
+
 func TestRunMissingDirectory(t *testing.T) {
 	var out, errOut bytes.Buffer
 	code := run([]string{}, &out, &errOut)
